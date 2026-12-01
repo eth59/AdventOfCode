@@ -1,0 +1,48 @@
+version: '3'
+
+tasks:
+  setup:
+    desc: 'Scaffold a new day (usage: go tool task setup -- <day> [year])'
+    cmds:
+      - go run ./setup {{.CLI_ARGS}}
+
+  run:
+    desc: 'Run a day (usage: go tool task run [DAY=3] [YEAR=2026] -- [test|1|2])'
+    vars:
+      YEAR: '{{.YEAR | default (now | date "2006")}}'
+      DAY: '{{.DAY | default (now | date "02")}}'
+      DAY_DIR: '{{.YEAR}}/day{{printf "%02d" (int .DAY)}}'
+    preconditions:
+      - sh: test -d ./{{.DAY_DIR}}
+        msg: 'Directory ./{{.DAY_DIR}} does not exist'
+    cmds:
+      - go run ./{{.DAY_DIR}} {{.CLI_ARGS}}
+
+  fmt:
+    desc: 'gofmt -s a day (usage: go tool task fmt [DAY=3] [YEAR=2026])'
+    vars:
+      YEAR: '{{.YEAR | default (now | date "2006")}}'
+      DAY: '{{.DAY | default (now | date "02")}}'
+      DAY_DIR: '{{.YEAR}}/day{{printf "%02d" (int .DAY)}}'
+    preconditions:
+      - sh: test -d ./{{.DAY_DIR}}
+        msg: 'Directory ./{{.DAY_DIR}} does not exist'
+    cmds:
+      - gofmt -s -w ./{{.DAY_DIR}}
+
+  fmt:all:
+    desc: gofmt -s the whole repo
+    cmds:
+      - gofmt -s -w .
+
+  bench:
+    desc: 'Benchmark a day (usage: go tool task bench [DAY=3] [YEAR=2026])'
+    vars:
+      YEAR: '{{.YEAR | default (now | date "2006")}}'
+      DAY: '{{.DAY | default (now | date "02")}}'
+      DAY_DIR: '{{.YEAR}}/day{{printf "%02d" (int .DAY)}}'
+    preconditions:
+      - sh: test -d ./{{.DAY_DIR}}
+        msg: 'Directory ./{{.DAY_DIR}} does not exist'
+    cmds:
+      - go test -run '^$' -bench . -benchmem ./{{.DAY_DIR}}
