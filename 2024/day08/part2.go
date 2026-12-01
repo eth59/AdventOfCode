@@ -23,14 +23,14 @@ func partTwo(input string) (res int) {
 	for _, antennasPoints := range antennas {
 		length := len(antennasPoints)
 		for i := 0; i < length; i++ {
-			for j := i+1; j < length; j++ {
+			for j := i + 1; j < length; j++ {
 				// on récupére les deux antennes
 				a1 := antennasPoints[i]
 				a2 := antennasPoints[j]
 
 				// on calcule les deux antinodes
 				dist := sub(a2, a1)
-				
+
 				// vérif & ajout
 				curr := a1
 				for isInBounds(curr, height, width) {

@@ -27,8 +27,8 @@ func partOne(input string) int {
 	var maxArea float64
 	var newArea float64
 	for i := 0; i < nbRedTiles; i++ {
-		for j := i+1; j < nbRedTiles; j++ {
-			newArea = (math.Abs(float64(redTiles[i].x) - float64(redTiles[j].x)) + 1) * (math.Abs(float64(redTiles[i].y) - float64(redTiles[j].y)) + 1)
+		for j := i + 1; j < nbRedTiles; j++ {
+			newArea = (math.Abs(float64(redTiles[i].x)-float64(redTiles[j].x)) + 1) * (math.Abs(float64(redTiles[i].y)-float64(redTiles[j].y)) + 1)
 			if newArea > maxArea {
 				maxArea = newArea
 			}

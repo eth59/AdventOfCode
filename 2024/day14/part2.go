@@ -30,8 +30,8 @@ func partTwo(input string, w, h int) int {
 
 		// on déplace les robots et met à true dans la grille
 		for i := range robots {
-			robots[i].X = ((robots[i].X+robots[i].Vx) % w + w) % w
-			robots[i].Y = ((robots[i].Y+robots[i].Vy) % h + h) % h
+			robots[i].X = ((robots[i].X+robots[i].Vx)%w + w) % w
+			robots[i].Y = ((robots[i].Y+robots[i].Vy)%h + h) % h
 			grid[robots[i].Y][robots[i].X] = true
 		}
 
@@ -69,7 +69,7 @@ func printGrid(grid [][]bool, w, h int) {
 			if grid[r][c] {
 				fmt.Print("#")
 			} else {
-				fmt.Print(".")		
+				fmt.Print(".")
 			}
 		}
 		fmt.Println()

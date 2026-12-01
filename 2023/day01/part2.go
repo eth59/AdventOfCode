@@ -29,7 +29,7 @@ func partTwo(input string) (res int) {
 				}
 			}
 		}
-		res += firstDigit * 10 + lastDigit
+		res += firstDigit*10 + lastDigit
 	}
 	return
 }
@@ -43,7 +43,7 @@ func partTwo(input string) (res int) {
 // 	for _, line := range strings.Split(input, "\n") {
 // 		matchesFirstDigit := reFirstDigit.FindAllStringSubmatch(line, -1)[0]
 // 		matchesLastDigit := reLastDigit.FindAllStringSubmatch(line, -1)[0]
-		
+
 // 		firstDigit, err := strconv.Atoi(matchesFirstDigit[1])
 // 		if err != nil {
 // 			firstDigit = lettersToDigit[matchesFirstDigit[1]]

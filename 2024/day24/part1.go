@@ -23,7 +23,7 @@ func partOne(input string) (res int64) {
 	}
 	slices.Sort(zWires)
 	var resStr string
-	for i := len(zWires)-1; i >= 0; i-- {
+	for i := len(zWires) - 1; i >= 0; i-- {
 		if wires[zWires[i]] {
 			resStr += "1"
 		} else {

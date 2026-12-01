@@ -8,7 +8,7 @@ import (
 func partTwo(input string) (res int) {
 	lines := strings.Split(input, "\n")
 	for _, line := range lines {
-		cubesSets := strings.Split(strings.ReplaceAll(strings.Split(line, ": ")[1], "; ", ", "), ", ") 
+		cubesSets := strings.Split(strings.ReplaceAll(strings.Split(line, ": ")[1], "; ", ", "), ", ")
 
 		var minNbRed, minNbGreen, minNbBlue, nbCubes int
 		var cubesColor string
@@ -24,7 +24,7 @@ func partTwo(input string) (res int) {
 			case "green":
 				if nbCubes > minNbGreen {
 					minNbGreen = nbCubes
-				}			
+				}
 			case "blue":
 				if nbCubes > minNbBlue {
 					minNbBlue = nbCubes

@@ -4,7 +4,7 @@ import "math"
 
 func partTwo(input string) int {
 	instructions, _, _, _ := parse(input)
-	return findLowestA(instructions, 0, len(instructions) - 1)
+	return findLowestA(instructions, 0, len(instructions)-1)
 }
 
 func findLowestA(instructions []int, currentA, depth int) int {
@@ -46,27 +46,27 @@ func runOneCycle(instructions []int, registerA int) int {
 			return operand
 		}
 	}
-	
+
 	adv := func(operand int) { // opcode 0
 		registerA /= int(math.Pow(2, float64(getComboOperand(operand))))
 	}
-	
+
 	bxl := func(operand int) { // opcode 1
 		registerB ^= operand
 	}
-	
+
 	bst := func(operand int) { // opcode 2
 		registerB = getComboOperand(operand) % 8
 	}
-	
+
 	bxc := func() { // opcode 4
 		registerB ^= registerC
 	}
-	
+
 	bdv := func(operand int) { // opcode 6
 		registerB = registerA / int(math.Pow(2, float64(getComboOperand(operand))))
 	}
-	
+
 	cdv := func(operand int) { // opcode 7
 		registerC = registerA / int(math.Pow(2, float64(getComboOperand(operand))))
 	}

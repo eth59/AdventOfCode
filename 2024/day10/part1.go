@@ -29,26 +29,26 @@ func solvePartOne(grid []string, gridSize int, p Point, currentHeight int) (res 
 		return map[Point]bool{p: true}
 	}
 	// on regarde en haut si possible
-	if p.R > 0 && int(grid[p.R-1][p.C] - '0') == currentHeight + 1 {
-		for point := range solvePartOne(grid, gridSize, Point{p.R-1, p.C}, currentHeight+1) {
+	if p.R > 0 && int(grid[p.R-1][p.C]-'0') == currentHeight+1 {
+		for point := range solvePartOne(grid, gridSize, Point{p.R - 1, p.C}, currentHeight+1) {
 			res[point] = true
 		}
 	}
 	// on regarde à droite si possible
-	if p.C < gridSize-1 && int(grid[p.R][p.C+1] - '0') == currentHeight + 1 {
-		for point := range solvePartOne(grid, gridSize, Point{p.R, p.C+1}, currentHeight+1) {
+	if p.C < gridSize-1 && int(grid[p.R][p.C+1]-'0') == currentHeight+1 {
+		for point := range solvePartOne(grid, gridSize, Point{p.R, p.C + 1}, currentHeight+1) {
 			res[point] = true
 		}
 	}
 	// on regarde en bas si possible
-	if p.R < gridSize-1 && int(grid[p.R+1][p.C] - '0') == currentHeight + 1 {
-		for point := range solvePartOne(grid, gridSize, Point{p.R+1, p.C}, currentHeight+1) {
+	if p.R < gridSize-1 && int(grid[p.R+1][p.C]-'0') == currentHeight+1 {
+		for point := range solvePartOne(grid, gridSize, Point{p.R + 1, p.C}, currentHeight+1) {
 			res[point] = true
 		}
 	}
 	// on regarde à gauche si possible
-	if p.C > 0 && int(grid[p.R][p.C-1] - '0') == currentHeight + 1 {
-		for point := range solvePartOne(grid, gridSize, Point{p.R, p.C-1}, currentHeight+1) {
+	if p.C > 0 && int(grid[p.R][p.C-1]-'0') == currentHeight+1 {
+		for point := range solvePartOne(grid, gridSize, Point{p.R, p.C - 1}, currentHeight+1) {
 			res[point] = true
 		}
 	}

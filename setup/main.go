@@ -39,7 +39,7 @@ func main() {
 		fmt.Println("❌ Erreur : Nous ne sommes pas en décembre.")
 		os.Exit(1)
 	}
-	
+
 	// lecture du jour (arg 1)
 	if len(os.Args) > 1 {
 		d, err := strconv.Atoi(os.Args[1])
@@ -88,15 +88,15 @@ func main() {
 	err = os.MkdirAll(dirName, 0755)
 	if err != nil {
 		fmt.Printf("❌ Erreur lors de la création du dossier %s : %v\n", dirName, err)
-    	os.Exit(1)
+		os.Exit(1)
 	} else {
 		fmt.Printf("📁 Dossier %s créé avec succès.\n", dirName)
 	}
-	
+
 	// téléchargement de l'input
 	inputURL := fmt.Sprintf("https://adventofcode.com/%d/day/%d/input", year, day)
 	req, _ := http.NewRequest("GET", inputURL, nil)
-	req.Header.Add("Cookie", "session=" + sessionCookie)
+	req.Header.Add("Cookie", "session="+sessionCookie)
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil || resp.StatusCode != 200 {
@@ -131,12 +131,12 @@ func main() {
 
 	// génération des fichiers : *.go / go.mod / README.md
 	templateMap := map[string]string{
-		"go.mod.template": "go.mod",
+		"go.mod.template":       "go.mod",
 		"main_test.go.template": "main_test.go",
-		"main.go.template": "main.go",
-		"part1.go.template": "part1.go",
-		"part2.go.template": "part2.go",
-		"README.md.template": "README.md",
+		"main.go.template":      "main.go",
+		"part1.go.template":     "part1.go",
+		"part2.go.template":     "part2.go",
+		"README.md.template":    "README.md",
 	}
 	data := TemplateData{day, year}
 	for tmplName, fileName := range templateMap {
@@ -166,7 +166,7 @@ func generateFromTemplate(templateName, targetPath string, data TemplateData) {
 	}
 
 	// lecture du fichier template
-	tmpl, err := template.ParseFS(templateFS, "templates/" + templateName)
+	tmpl, err := template.ParseFS(templateFS, "templates/"+templateName)
 	if err != nil {
 		fmt.Printf("⚠️  Erreur dans le parsing du template %s : %v\n", templateName, err)
 		return
@@ -184,8 +184,8 @@ func scrapTestInput(year, day int, sessionCookie string) string {
 	url := fmt.Sprintf("https://adventofcode.com/%d/day/%d", year, day)
 
 	req, _ := http.NewRequest("GET", url, nil)
-	req.Header.Add("Cookie", "session=" + sessionCookie)
-	
+	req.Header.Add("Cookie", "session="+sessionCookie)
+
 	client := &http.Client{}
 	resp, err := client.Do(req)
 	if err != nil || resp.StatusCode != 200 {
@@ -217,10 +217,10 @@ func scrapTestInput(year, day int, sessionCookie string) string {
 		return ""
 	}
 
-	testInput := html[startIndex:startIndex+endIndex]
+	testInput := html[startIndex : startIndex+endIndex]
 	// on nettoie l'input des <em> au cas où il y en a
 	testInput = strings.ReplaceAll(testInput, "<em>", "")
-    testInput = strings.ReplaceAll(testInput, "</em>", "")
+	testInput = strings.ReplaceAll(testInput, "</em>", "")
 
 	return strings.TrimSpace(testInput)
 }

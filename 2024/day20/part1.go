@@ -28,9 +28,9 @@ func mapTrackIter(lines []string, startingPoint Point) ([]Point, map[Point]int) 
 	curr := startingPoint
 	for lines[curr.r][curr.c] != 'E' {
 		for i := 0; i < 4; i++ {
-			nr, nc := curr.r + dr[i], curr.c + dc[i]
+			nr, nc := curr.r+dr[i], curr.c+dc[i]
 			nPoint := Point{nr, nc}
-			if _, visited := trackTimes[nPoint] ; !visited && lines[nr][nc] != '#' {
+			if _, visited := trackTimes[nPoint]; !visited && lines[nr][nc] != '#' {
 				trackTimes[nPoint] = nextIndex
 				path = append(path, nPoint)
 				nextIndex++
@@ -47,19 +47,19 @@ func findCheatsIter(lines []string, path []Point, trackTimes map[Point]int) (res
 	for currentTime, currentPoint := range path {
 		// on regarde dans les 4 directions s'il y a un mur
 		for i := 0; i < 4; i++ {
-			nr, nc := currentPoint.r + dr[i], currentPoint.c + dc[i]
+			nr, nc := currentPoint.r+dr[i], currentPoint.c+dc[i]
 			if lines[nr][nc] != '#' {
 				continue // on veut pas chercher de raccourci ici, c'est pas un mur
 			}
 
 			// on regarde les 3 voisins du mur, si c'est une piste on regarde si c'est un bon raccourci
 			for j := 0; j < 4; j++ {
-				if j == (i + 2) % 4 {
+				if j == (i+2)%4 {
 					continue // c'est le retour sur la case currentPoint
 				}
-				endShortcutR, endShortcutC := nr + dr[j], nc + dc[j]
-				if endTime, isTrack := trackTimes[Point{endShortcutR, endShortcutC}] ; isTrack {
-					if endTime - currentTime - 2 >= CHEAT_MIN_PICOSECONDS_FOR_RES {
+				endShortcutR, endShortcutC := nr+dr[j], nc+dc[j]
+				if endTime, isTrack := trackTimes[Point{endShortcutR, endShortcutC}]; isTrack {
+					if endTime-currentTime-2 >= CHEAT_MIN_PICOSECONDS_FOR_RES {
 						res++
 					}
 				}

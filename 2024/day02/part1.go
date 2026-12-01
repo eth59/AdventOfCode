@@ -24,11 +24,11 @@ func partOne(input string) (res int) {
 // vérifie si un rapport est safe ou pas
 func isSafe(report []int, index, length int, ascending bool) bool {
 	// condition d'arrêt, on est au dernier élément
-	if index == length - 1 {
+	if index == length-1 {
 		return true
 	} else if report[index] == report[index+1] { // égalité => unsafe
 		return false
-	} else if absInt(report[index] - report[index+1]) < 1 || absInt(report[index] - report[index+1]) > 3 { // différence trop grande
+	} else if absInt(report[index]-report[index+1]) < 1 || absInt(report[index]-report[index+1]) > 3 { // différence trop grande
 		return false
 	} else if index == 0 { // premier élément, on détermine le sens du tri du report
 		if report[index] < report[index+1] {

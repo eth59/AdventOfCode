@@ -6,7 +6,6 @@ import (
 	"strings"
 )
 
-
 func partTwo(input string, width, height int) string {
 	lines := strings.Split(input, "\n")
 	corruptedPoints := make([]Point, 0, len(lines))

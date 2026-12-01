@@ -3,7 +3,7 @@ package main
 import "strings"
 
 type PointAndDir struct {
-	P Point
+	P      Point
 	dirIdx int
 }
 

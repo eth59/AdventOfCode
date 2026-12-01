@@ -22,7 +22,7 @@ func parsePartTwo(input string) (float64, float64) {
 		timeStr += t
 		distanceStr += distances[i]
 	}
-	
+
 	time, _ := strconv.Atoi(timeStr)
 	distance, _ := strconv.Atoi(distanceStr)
 

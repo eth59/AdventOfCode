@@ -11,12 +11,12 @@ var dc = []int{1, 0, -1, 0}
 
 type State struct {
 	r, c int
-	dir int
+	dir  int
 }
 
 type Item struct {
 	state State
-	cost int
+	cost  int
 	index int
 }
 
@@ -60,7 +60,7 @@ func partOne(input string) int {
 	width := len(lines[0])
 	entryR, entryC, outputR, outputC := parse(lines)
 
-	// solve	
+	// solve
 	pq := make(PriorityQueue, 0)
 	heap.Init(&pq)
 
@@ -85,7 +85,7 @@ func partOne(input string) int {
 		}
 
 		// avancer
-		nr, nc := curr.state.r + dr[curr.state.dir], curr.state.c + dc[curr.state.dir]
+		nr, nc := curr.state.r+dr[curr.state.dir], curr.state.c+dc[curr.state.dir]
 		if nr >= 0 && nr < height && nc >= 0 && nc < width && lines[nr][nc] != '#' {
 			newCost := curr.cost + 1
 			nextState := State{nr, nc, curr.state.dir}

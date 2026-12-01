@@ -40,7 +40,7 @@ func exploreRegionTwo(grid []string, p Point, visited map[Point]bool, h, w int) 
 		curr := queue[0]
 		queue = queue[1:]
 
-		area ++ // on a trouvé une nouvelle case dans la région
+		area++                                          // on a trouvé une nouvelle case dans la région
 		sides += countCorners(grid, curr, letter, h, w) // nb côtés = nb coins
 
 		for _, d := range dirs {
@@ -77,16 +77,24 @@ func countCorners(grid []string, p Point, letter byte, h, w int) (nbCorners int)
 	dl := sameLetter(p.R+1, p.C-1)
 
 	// coin haut gauche
-	if (!up && !left) || (up && left && !ul) { nbCorners++ }
+	if (!up && !left) || (up && left && !ul) {
+		nbCorners++
+	}
 
 	// coin haut droite
-	if (!up && !right) || (up && right && !ur) { nbCorners++ }
+	if (!up && !right) || (up && right && !ur) {
+		nbCorners++
+	}
 
 	// coin bas droite
-	if (!down && !right) || (down && right && !dr) { nbCorners++ }
+	if (!down && !right) || (down && right && !dr) {
+		nbCorners++
+	}
 
 	// coin bas gauche
-	if (!down && !left) || (down && left && !dl) { nbCorners++ }
-	
+	if (!down && !left) || (down && left && !dl) {
+		nbCorners++
+	}
+
 	return
 }

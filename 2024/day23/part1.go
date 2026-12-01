@@ -26,10 +26,10 @@ func createAdjacencyMatrix(input string) map[string][]string {
 func findThreeCliques(sortedVertex []string, adjacencyMatrix map[string][]string) (res int) {
 	nbVertex := len(sortedVertex)
 	for i, u := range sortedVertex {
-		for j := i+1; j < nbVertex; j++ {
+		for j := i + 1; j < nbVertex; j++ {
 			v := sortedVertex[j]
 			if slices.Contains(adjacencyMatrix[u], v) {
-				for k := j+1; k < nbVertex; k++ {
+				for k := j + 1; k < nbVertex; k++ {
 					w := sortedVertex[k]
 					if slices.Contains(adjacencyMatrix[u], w) && slices.Contains(adjacencyMatrix[v], w) {
 						// on a trouvé une 3-clique

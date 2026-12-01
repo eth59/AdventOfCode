@@ -21,8 +21,8 @@ func solveOneRace(time float64, distance float64) int {
 
 	epsilon := 1e-9 // sans espilon, on peut avoir des solutions entières et "compter" une valeur de trop
 
-	minSol := (time - math.Sqrt(discriminant))/2 + epsilon
-	maxSol := (time + math.Sqrt(discriminant))/2 - epsilon
+	minSol := (time-math.Sqrt(discriminant))/2 + epsilon
+	maxSol := (time+math.Sqrt(discriminant))/2 - epsilon
 
 	return int(math.Floor(maxSol) - math.Floor(minSol))
 }
@@ -32,7 +32,7 @@ func parsePartOne(input string) (times []float64, distances []float64, length in
 
 	// times
 	timesStr := strings.Fields(lines[0])
-	length = len(timesStr)-1
+	length = len(timesStr) - 1
 	times = make([]float64, length)
 	for i, timeStr := range timesStr[1:] {
 		time, _ := strconv.Atoi(timeStr)

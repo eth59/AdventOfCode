@@ -12,7 +12,7 @@ func partOne(input string) (res int) {
 	for _, mult := range mults {
 		x, _ := strconv.Atoi(mult[1])
 		y, _ := strconv.Atoi(mult[2])
-		res += x*y
+		res += x * y
 	}
 	return
 }

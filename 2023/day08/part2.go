@@ -30,7 +30,7 @@ func solvePartTwo(instructions string, network map[string][2]string, curr string
 
 func pgcd(a, b int) int {
 	for b != 0 {
-		a, b = b, a % b
+		a, b = b, a%b
 	}
 	return a
 }

@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-
 func partOne(input string) (res int) {
 	current_position := 50
 

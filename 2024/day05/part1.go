@@ -32,7 +32,7 @@ func partOne(input string) (res int) {
 		}
 
 		if isUpdateValid(update, rules, updateLength) {
-			res += update[updateLength / 2]
+			res += update[updateLength/2]
 		}
 	}
 	return
@@ -40,7 +40,7 @@ func partOne(input string) (res int) {
 
 func isUpdateValid(update []int, rules map[int]map[int]bool, updateLength int) bool {
 	for i := 0; i < updateLength; i++ {
-		for j := i+1; j < updateLength; j++ {
+		for j := i + 1; j < updateLength; j++ {
 			if rules[update[j]][update[i]] {
 				return false
 			}

@@ -54,7 +54,7 @@ func parseRanges(rangeLines []string) (ranges [][2]int) {
 
 // fonction pour fusionner les ranges qui s'overlap
 func mergeRanges(ranges [][2]int) (mergedRanges [][2]int) {
-	sort.Slice(ranges, func(i,j int) bool {
+	sort.Slice(ranges, func(i, j int) bool {
 		return ranges[i][0] <= ranges[j][0]
 	})
 
@@ -63,7 +63,7 @@ func mergeRanges(ranges [][2]int) (mergedRanges [][2]int) {
 	for i := 1; i < len(ranges); i++ {
 		next := ranges[i]
 		// si le range next commence avant ou en même temps que le current finit, on fusionne (on garde le max des deux fins)
-		if next[0] <= current[1] + 1 {
+		if next[0] <= current[1]+1 {
 			if next[1] > current[1] {
 				current[1] = next[1]
 			}

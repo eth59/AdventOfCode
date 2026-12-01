@@ -50,7 +50,7 @@ func exploreRegion(grid []string, p Point, visited map[Point]bool, h, w int) (ar
 		curr := queue[0]
 		queue = queue[1:]
 
-		area ++ // on a trouvé une nouvelle case dans la région
+		area++ // on a trouvé une nouvelle case dans la région
 
 		for _, d := range dirs {
 			neighbour := Point{curr.R + d.R, curr.C + d.C}
@@ -63,7 +63,7 @@ func exploreRegion(grid []string, p Point, visited map[Point]bool, h, w int) (ar
 				}
 			} else {
 				// c'est un bord
-				perimeter ++
+				perimeter++
 			}
 		}
 	}

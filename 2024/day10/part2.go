@@ -24,20 +24,20 @@ func solvePartTwo(grid []string, gridSize int, p Point, currentHeight int) (res 
 		return 1
 	}
 	// on regarde en haut si possible
-	if p.R > 0 && int(grid[p.R-1][p.C] - '0') == currentHeight + 1 {
-		res += solvePartTwo(grid, gridSize, Point{p.R-1, p.C}, currentHeight+1)
+	if p.R > 0 && int(grid[p.R-1][p.C]-'0') == currentHeight+1 {
+		res += solvePartTwo(grid, gridSize, Point{p.R - 1, p.C}, currentHeight+1)
 	}
 	// on regarde à droite si possible
-	if p.C < gridSize-1 && int(grid[p.R][p.C+1] - '0') == currentHeight + 1 {
-		res += solvePartTwo(grid, gridSize, Point{p.R, p.C+1}, currentHeight+1)
+	if p.C < gridSize-1 && int(grid[p.R][p.C+1]-'0') == currentHeight+1 {
+		res += solvePartTwo(grid, gridSize, Point{p.R, p.C + 1}, currentHeight+1)
 	}
 	// on regarde en bas si possible
-	if p.R < gridSize-1 && int(grid[p.R+1][p.C] - '0') == currentHeight + 1 {
-		res += solvePartTwo(grid, gridSize, Point{p.R+1, p.C}, currentHeight+1)
+	if p.R < gridSize-1 && int(grid[p.R+1][p.C]-'0') == currentHeight+1 {
+		res += solvePartTwo(grid, gridSize, Point{p.R + 1, p.C}, currentHeight+1)
 	}
 	// on regarde à gauche si possible
-	if p.C > 0 && int(grid[p.R][p.C-1] - '0') == currentHeight + 1 {
-		res += solvePartTwo(grid, gridSize, Point{p.R, p.C-1}, currentHeight+1)
+	if p.C > 0 && int(grid[p.R][p.C-1]-'0') == currentHeight+1 {
+		res += solvePartTwo(grid, gridSize, Point{p.R, p.C - 1}, currentHeight+1)
 	}
 	return
 }

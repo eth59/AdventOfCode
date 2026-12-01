@@ -16,7 +16,7 @@ func solvePartOne(locks, keys []Pattern) (res int) {
 		for _, key := range keys {
 			isAPair := true
 			for i := 0; i < 5; i++ {
-				if lock[i] + key[i] > 5 {
+				if lock[i]+key[i] > 5 {
 					isAPair = false
 					break
 				}
@@ -50,7 +50,7 @@ func parseInput(input string) (locks []Pattern, keys []Pattern) {
 					if char == '#' {
 						currPattern[c] += 1
 					}
-				}	
+				}
 			}
 		}
 		if isLock {

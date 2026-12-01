@@ -23,7 +23,7 @@ func bronKerbosch(adjacencyMatrix map[string][]string, R, P, X []string) (maxCli
 	for _, v := range candidates {
 		newR := append([]string{}, R...)
 		newR = append(newR, v)
-		
+
 		newP := inter(P, adjacencyMatrix[v])
 		newX := inter(X, adjacencyMatrix[v])
 		newMaxClique := bronKerbosch(adjacencyMatrix, newR, newP, newX)

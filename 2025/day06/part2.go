@@ -12,7 +12,7 @@ func partTwo(input string) (res int) {
 	operands := make([]string, 10)
 	op := ""
 	currentOperand := 0
-	
+
 	// on parcourt l'input par colonne
 	for c := 0; c < len(lines[0]); c++ {
 		emptyColumn := true // on va traquer les colonnes vides qui séparent les opérations
@@ -47,12 +47,13 @@ func partTwo(input string) (res int) {
 	return
 }
 
-
 // fonction pour calculer le résultat d'une opération
 func computeColumn(operands []string, op string) (res int) {
 	res, _ = strconv.Atoi(operands[0])
 	for _, operand := range operands[1:] {
-		if operand == "" { break }
+		if operand == "" {
+			break
+		}
 		nb, _ := strconv.Atoi(operand)
 		if op == "+" {
 			res += nb
@@ -60,6 +61,6 @@ func computeColumn(operands []string, op string) (res int) {
 			res *= nb
 		}
 	}
-	
+
 	return
 }

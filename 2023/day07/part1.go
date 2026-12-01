@@ -8,11 +8,11 @@ import (
 
 type Hand struct {
 	score int
-	bid int
+	bid   int
 }
 
 func partOne(input string) (res int) {
-	var valCard = map[rune]int {
+	var valCard = map[rune]int{
 		'A': 12,
 		'K': 11,
 		'Q': 10,
@@ -32,7 +32,7 @@ func partOne(input string) (res int) {
 		return a.score - b.score
 	})
 	for i, hand := range hands {
-		res += hand.bid * (i+1)
+		res += hand.bid * (i + 1)
 	}
 	return
 }
@@ -50,7 +50,7 @@ func parsePartOne(input string, valCard map[rune]int) (hands []Hand) {
 			handScore = (handScore << 4) + val
 			counts[val]++
 		}
-		
+
 		var maxCount, secondMax int
 		for _, c := range counts {
 			if c > maxCount {

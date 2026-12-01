@@ -16,17 +16,17 @@ func partTwo(input string) (res int) {
 
 func findLargestJoltage(line string) string {
 	const requiredLength = 12
-	
+
 	result := make([]rune, 0, requiredLength)
 	inputRunes := []rune(line)
 	startIndex := 0
-	
+
 	for i := 0; i < requiredLength; i++ {
 		endIndex := len(inputRunes) - requiredLength + i + 1
 		maxDigit := inputRunes[startIndex]
 		maxIndex := startIndex
 
-		for j := startIndex+1; j < endIndex; j++ {
+		for j := startIndex + 1; j < endIndex; j++ {
 			if inputRunes[j] > maxDigit {
 				maxDigit = inputRunes[j]
 				maxIndex = j

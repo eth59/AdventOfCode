@@ -10,7 +10,7 @@ func absInt(a int) int {
 }
 
 func dist(a, b Point) int {
-	return absInt(a.r - b.r) + absInt(a.c - b.c)
+	return absInt(a.r-b.r) + absInt(a.c-b.c)
 }
 
 var CHEAT_MAX_LAST_FOR = 20
@@ -24,17 +24,16 @@ func partTwo(input string) int {
 
 func findCheatsTwoIter(path []Point) (res int) {
 	for currentTime, currentPoint := range path {
-		for endShortcutTime := currentTime + 1 ; endShortcutTime < len(path) ; endShortcutTime++ {
+		for endShortcutTime := currentTime + 1; endShortcutTime < len(path); endShortcutTime++ {
 			endShortcutPoint := path[endShortcutTime]
 			cheatLastFor := dist(currentPoint, endShortcutPoint)
-			if cheatLastFor <= CHEAT_MAX_LAST_FOR && endShortcutTime - currentTime - cheatLastFor >= CHEAT_MIN_PICOSECONDS_FOR_RES {
+			if cheatLastFor <= CHEAT_MAX_LAST_FOR && endShortcutTime-currentTime-cheatLastFor >= CHEAT_MIN_PICOSECONDS_FOR_RES {
 				res++
 			}
 		}
 	}
 	return
 }
-
 
 // Vieille version récursive en dessous, plus lent qu'en itératif
 

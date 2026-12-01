@@ -26,7 +26,7 @@ func countTowelsArrangements(towels []string, alreadyCounted map[string]int, des
 	}
 
 	// si déjà compté
-	if count, ok := alreadyCounted[design] ; ok {
+	if count, ok := alreadyCounted[design]; ok {
 		return count
 	}
 

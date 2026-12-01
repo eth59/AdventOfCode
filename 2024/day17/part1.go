@@ -27,7 +27,7 @@ func parse(input string) (instructions []int, registerA, registerB, registerC in
 	for _, instructionStr := range instructionsStr {
 		instruction, _ := strconv.Atoi(instructionStr)
 		instructions = append(instructions, instruction)
-	} 
+	}
 	return
 }
 
@@ -47,19 +47,19 @@ func runProgram(instructions []int, registerA, registerB, registerC int) string 
 			return operand
 		}
 	}
-	
+
 	adv := func(operand int) { // opcode 0
 		registerA /= int(math.Pow(2, float64(getComboOperand(operand))))
 	}
-	
+
 	bxl := func(operand int) { // opcode 1
 		registerB ^= operand
 	}
-	
+
 	bst := func(operand int) { // opcode 2
 		registerB = getComboOperand(operand) % 8
 	}
-	
+
 	jnz := func(operand int) bool { // opcode 3
 		if registerA == 0 {
 			return false
@@ -68,19 +68,19 @@ func runProgram(instructions []int, registerA, registerB, registerC int) string 
 			return true
 		}
 	}
-	
+
 	bxc := func() { // opcode 4
 		registerB ^= registerC
 	}
-	
+
 	out := func(operand int) { // opcode 5
-		output += fmt.Sprintf("%d,", getComboOperand(operand)%8)	
+		output += fmt.Sprintf("%d,", getComboOperand(operand)%8)
 	}
-	
+
 	bdv := func(operand int) { // opcode 6
 		registerB = registerA / int(math.Pow(2, float64(getComboOperand(operand))))
 	}
-	
+
 	cdv := func(operand int) { // opcode 7
 		registerC = registerA / int(math.Pow(2, float64(getComboOperand(operand))))
 	}

@@ -60,7 +60,7 @@ func checkZ01(gateMap map[string]Gate) (gatesToSwitch []string) {
 	gatesToSwitch = make([]string, 0)
 	entryA := gateMap["z01"].entryA
 	entryB := gateMap["z01"].entryB
-	// une entrée doit être type B à i=0 (Cin) 
+	// une entrée doit être type B à i=0 (Cin)
 	// l'autre c'est une type A
 	// les deux sont Xorées
 	AisA := checkGateTypeA(gateMap, entryA, 1)
@@ -81,37 +81,37 @@ func checkZ01(gateMap map[string]Gate) (gatesToSwitch []string) {
 }
 
 func checkZi(gateMap map[string]Gate, i int) (gatesToSwitch []string) {
-    gatesToSwitch = make([]string, 0)
-    zi := fmt.Sprintf("z%02d", i)
+	gatesToSwitch = make([]string, 0)
+	zi := fmt.Sprintf("z%02d", i)
 
 	if !checkOpGate(gateMap, zi, "XOR") {
-        gatesToSwitch = append(gatesToSwitch, zi)
+		gatesToSwitch = append(gatesToSwitch, zi)
 		return
-    }
+	}
 
-    entryA := gateMap[zi].entryA
-    entryB := gateMap[zi].entryB
+	entryA := gateMap[zi].entryA
+	entryB := gateMap[zi].entryB
 
-    AisA := checkGateTypeA(gateMap, entryA, i)
-    AisOr := checkOpGate(gateMap, entryA, "OR")
+	AisA := checkGateTypeA(gateMap, entryA, i)
+	AisOr := checkOpGate(gateMap, entryA, "OR")
 	BisA := checkGateTypeA(gateMap, entryB, i)
-    BisOr := checkOpGate(gateMap, entryB, "OR")
+	BisOr := checkOpGate(gateMap, entryB, "OR")
 
-    if AisOr {
-        gatesToSwitch = append(gatesToSwitch, checkCin(gateMap, entryA, i)...)
-    }
-    if BisOr {
-        gatesToSwitch = append(gatesToSwitch, checkCin(gateMap, entryB, i)...)
-    }
+	if AisOr {
+		gatesToSwitch = append(gatesToSwitch, checkCin(gateMap, entryA, i)...)
+	}
+	if BisOr {
+		gatesToSwitch = append(gatesToSwitch, checkCin(gateMap, entryB, i)...)
+	}
 
-    if !(AisA || AisOr) {
-        gatesToSwitch = append(gatesToSwitch, entryA)
-    }
-    if !(BisA || BisOr) {
-        gatesToSwitch = append(gatesToSwitch, entryB)
-    }
+	if !(AisA || AisOr) {
+		gatesToSwitch = append(gatesToSwitch, entryA)
+	}
+	if !(BisA || BisOr) {
+		gatesToSwitch = append(gatesToSwitch, entryB)
+	}
 
-    return
+	return
 }
 
 func checkCin(gateMap map[string]Gate, output string, i int) (gatesToSwitch []string) {

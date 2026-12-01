@@ -12,7 +12,7 @@ var MAX_BLUE_CUBES = 14
 func partOne(input string) (res int) {
 	lines := strings.Split(input, "\n")
 	for i, line := range lines {
-		cubesSets := strings.Split(strings.ReplaceAll(strings.Split(line, ": ")[1], "; ", ", "), ", ") 
+		cubesSets := strings.Split(strings.ReplaceAll(strings.Split(line, ": ")[1], "; ", ", "), ", ")
 
 		var nbCubes int
 		var cubesColor string

@@ -20,7 +20,7 @@ func partTwo(input string) (res int) {
 			if enable {
 				x, _ := strconv.Atoi(mult[1])
 				y, _ := strconv.Atoi(mult[2])
-				res += x*y
+				res += x * y
 			}
 		}
 	}

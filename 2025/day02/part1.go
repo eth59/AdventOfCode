@@ -15,7 +15,7 @@ func partOne(input string) (res int) {
 		for i := nbMin; i <= nbMax; i++ {
 			currentStrNb := strconv.Itoa(i)
 
-			if len(currentStrNb) % 2 == 0 {
+			if len(currentStrNb)%2 == 0 {
 				mid := len(currentStrNb) / 2
 				firstHalf := currentStrNb[:mid]
 				secondHalf := currentStrNb[mid:]

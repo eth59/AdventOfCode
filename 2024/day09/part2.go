@@ -10,23 +10,23 @@ type Partition struct {
 
 func partTwo(input string) (res int) {
 	originalFilesystem := make([]Partition, 0, len(input)) // original, on y touche pas
-	newFilesystem := make([]Partition, 0, len(input)) // le résultat
+	newFilesystem := make([]Partition, 0, len(input))      // le résultat
 
 	// parsing
 	id := 0
 	for i, d := range input {
-		if i % 2 == 0 {
-			originalFilesystem = append(originalFilesystem, Partition{int(d-'0'), id})
-			newFilesystem = append(newFilesystem, Partition{int(d-'0'), id})
+		if i%2 == 0 {
+			originalFilesystem = append(originalFilesystem, Partition{int(d - '0'), id})
+			newFilesystem = append(newFilesystem, Partition{int(d - '0'), id})
 			id++
 		} else {
-			originalFilesystem = append(originalFilesystem, Partition{int(d-'0'), -1})
-			newFilesystem = append(newFilesystem, Partition{int(d-'0'), -1})
+			originalFilesystem = append(originalFilesystem, Partition{int(d - '0'), -1})
+			newFilesystem = append(newFilesystem, Partition{int(d - '0'), -1})
 		}
 	}
 
 	// on parcourt à l'envers le filesystem pour essayer de caser les fichiers dans des trous
-	for i := len(originalFilesystem)-1; i > 0; i-=2 {
+	for i := len(originalFilesystem) - 1; i > 0; i -= 2 {
 		// on parcourt à l'endroit le nouveau filesystem pour trouver un trou assez grand
 		hasMoved := false
 		for j := 0; j < len(newFilesystem); j++ {
@@ -39,7 +39,7 @@ func partTwo(input string) (res int) {
 				continue
 			}
 
-			newFilesystem[j].Size -= originalFilesystem[i].Size // on réduit la taille du trou
+			newFilesystem[j].Size -= originalFilesystem[i].Size                    // on réduit la taille du trou
 			newFilesystem = slices.Insert(newFilesystem, j, originalFilesystem[i]) // on insère le fichier
 			hasMoved = true
 			break
@@ -47,7 +47,7 @@ func partTwo(input string) (res int) {
 
 		// si le fichier a été déplacé, on supprime l'ancien, c'est le premier en partant de la fin
 		if hasMoved {
-			for j := len(newFilesystem)-1 ; j >= 0 ; j-- {
+			for j := len(newFilesystem) - 1; j >= 0; j-- {
 				if newFilesystem[j].Content == originalFilesystem[i].Content {
 					newFilesystem[j].Content = -1
 					break

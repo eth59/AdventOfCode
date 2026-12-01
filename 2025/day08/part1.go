@@ -12,8 +12,8 @@ type coordinates struct {
 
 type Pair struct {
 	dist int
-	i int // index dans slice junctionBoxes
-	j int // same
+	i    int // index dans slice junctionBoxes
+	j    int // same
 }
 
 var circuits []int
@@ -44,7 +44,7 @@ func partOne(input string, nbPairs int) (res int) {
 	// compute distances
 	distances := make([]Pair, 0, nbBoxes*(nbBoxes-1)/2)
 	for i := 0; i < nbBoxes; i++ {
-		for j := i+1; j < nbBoxes; j++ {
+		for j := i + 1; j < nbBoxes; j++ {
 			distances = append(distances, Pair{computeDistance(junctionBoxes[i], junctionBoxes[j]), i, j})
 		}
 	}
@@ -56,9 +56,9 @@ func partOne(input string, nbPairs int) (res int) {
 
 	// on fait les connections
 	for i := 0; i < nbPairs && i < len(distances); i++ {
-        p := distances[i]
-        union(p.i, p.j)
-    }
+		p := distances[i]
+		union(p.i, p.j)
+	}
 	// compute taille des circuits
 	circuitsSizes := make([]int, 0)
 	for i := 0; i < nbBoxes; i++ {

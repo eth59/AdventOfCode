@@ -16,9 +16,9 @@ func partOne(input string) (res int) {
 			left = c > 2
 
 			// on lance la recherche dans les 8 directions si ça ne déborde pas
-			if up && searchXMAS(lines, r, c, -1, 0){
+			if up && searchXMAS(lines, r, c, -1, 0) {
 				// vers le haut
-				res ++
+				res++
 			}
 			if up && right && searchXMAS(lines, r, c, -1, 1) {
 				// vers le haut à droite

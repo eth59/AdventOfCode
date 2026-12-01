@@ -31,7 +31,7 @@ func partTwo(input string) int {
 	// compute distances
 	distances := make([]Pair, 0, nbBoxes*(nbBoxes-1)/2)
 	for i := 0; i < nbBoxes; i++ {
-		for j := i+1; j < nbBoxes; j++ {
+		for j := i + 1; j < nbBoxes; j++ {
 			distances = append(distances, Pair{computeDistance(junctionBoxes[i], junctionBoxes[j]), i, j})
 		}
 	}

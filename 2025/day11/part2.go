@@ -1,7 +1,7 @@
 package main
 
 type State struct {
-	name string
+	name     string
 	dac, fft bool
 }
 

@@ -28,7 +28,7 @@ func solve(input string, nbBlinks int) (res int) {
 				length := len(valStr)
 
 				if length%2 == 0 {
-					mid := length/2
+					mid := length / 2
 					left, _ := strconv.Atoi(valStr[:mid])
 					right, _ := strconv.Atoi(valStr[mid:])
 					nextStones[left] += count
@@ -40,7 +40,7 @@ func solve(input string, nbBlinks int) (res int) {
 		}
 		stones = nextStones
 	}
-	
+
 	for _, count := range stones {
 		res += count
 	}

@@ -23,7 +23,7 @@ func getGearRatio(lines []string, height, width, r, c int) (res int) {
 	// la clef c {ligne, startCol} & la valeur c le nb
 	adjacentNumbers := make(map[[2]int]int)
 	for i := 0; i < 8; i++ {
-		nr, nc := r + dr[i], c + dc[i]
+		nr, nc := r+dr[i], c+dc[i]
 		if nr >= 0 && nr < height && nc >= 0 && nc < width && unicode.IsDigit(rune(lines[nr][nc])) {
 			val, startCol := getNumber(lines, width, nr, nc)
 			adjacentNumbers[[2]int{nr, startCol}] = val

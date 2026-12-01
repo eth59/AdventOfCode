@@ -27,7 +27,7 @@ func partOne(input string) int {
 
 func convertWithMap(source int, mapToUse Map) int {
 	for _, r := range mapToUse {
-		if source >= r.sourceStart && source < r.sourceStart + r.rangeLength {
+		if source >= r.sourceStart && source < r.sourceStart+r.rangeLength {
 			return r.destStart + source - r.sourceStart
 		}
 	}

@@ -18,7 +18,7 @@ var height = 103
 
 func main() {
 	args := os.Args[1:]
-	
+
 	// valeurs par défaut
 	runPart1 := true
 	runPart2 := true

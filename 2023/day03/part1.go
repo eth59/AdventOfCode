@@ -40,7 +40,7 @@ func partOne(input string) (res int) {
 
 func checkNeighbors(lines []string, height, width, r, c int) bool {
 	for i := 0; i < 8; i++ {
-		nr, nc := r + dr[i], c + dc[i]
+		nr, nc := r+dr[i], c+dc[i]
 		if nr >= 0 && nr < height && nc >= 0 && nc < width && lines[nr][nc] != '.' && !unicode.IsDigit(rune(lines[nr][nc])) {
 			return true
 		}

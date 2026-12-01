@@ -41,7 +41,7 @@ func partOne(input string) (res int) {
 	for r, line := range room {
 		for c, val := range line {
 			if val == 1 {
-				res += r*100+c
+				res += r*100 + c
 			}
 		}
 	}
@@ -68,7 +68,7 @@ func parsePartOne(roomStr []string, height, width int) (robotX int, robotY int, 
 		}
 		room = append(room, row)
 	}
-	return 
+	return
 }
 
 func moveRobot(room [][]int, x, y, dir, val int) (int, int, error) {

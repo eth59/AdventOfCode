@@ -107,7 +107,7 @@ func solveMachinePart2(m Machine) (res int) {
 			// on a fixé les var libres, on calcule les var pivots
 			nbButtonsPressed := 0
 			valid := true
-			
+
 			// on copie la solution partielle
 			fullSol := make([]float64, nbButtons)
 			for i, fIdx := range freeVars {
@@ -123,14 +123,14 @@ func solveMachinePart2(m Machine) (res int) {
 				}
 
 				val := matrix[row][nbButtons] // valeur cible
-				
+
 				// on retire l'influence des var libres
 				for _, fCol := range freeVars {
 					if matrix[row][fCol] != 0 {
 						val -= matrix[row][fCol] * fullSol[fCol]
 					}
 				}
-				
+
 				// on vérifie que c un entier positif
 				const epsilon = 1e-9 // pour les erreurs de calcul avec les flottants
 				if val < -epsilon {
@@ -138,11 +138,11 @@ func solveMachinePart2(m Machine) (res int) {
 					break
 				}
 				rounded := math.Round(val)
-				if math.Abs(val - rounded) > epsilon {
+				if math.Abs(val-rounded) > epsilon {
 					valid = false
 					break
 				}
-				
+
 				fullSol[pCol] = rounded
 				nbButtonsPressed += int(rounded)
 			}

@@ -10,8 +10,8 @@ type Point struct {
 
 var dirs = []Point{
 	{-1, 0}, // 0 : haut
-	{0, 1}, // 1 : droite
-	{1, 0}, // 2 : bas
+	{0, 1},  // 1 : droite
+	{1, 0},  // 2 : bas
 	{0, -1}, // 3 : gauche
 }
 
@@ -41,7 +41,7 @@ func partOne(input string) (res int) {
 			guardPos = newPos
 			if !visited[guardPos] {
 				visited[guardPos] = true
-				res ++
+				res++
 			}
 		}
 	}

@@ -23,7 +23,6 @@ func partOne(input string) (res int) {
 	return
 }
 
-
 // version plus lente à base de regex en dessous
 
 // func partOne(input string) (res int) {

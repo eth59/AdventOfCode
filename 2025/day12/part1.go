@@ -8,7 +8,7 @@ import (
 
 type Gift struct {
 	shape [9]bool
-	Area int
+	Area  int
 }
 
 func (g Gift) set(x, y int, value bool) Gift {
@@ -60,7 +60,7 @@ func (g Gift) flip() (res Gift) {
 type Region struct {
 	SizeX, SizeY int
 	NeededShapes []int
-	NeededGifts int
+	NeededGifts  int
 }
 
 func partOne(input string) (res int) {
@@ -79,8 +79,8 @@ func partOne(input string) (res int) {
 		}
 		gift = gift.flip()
 		if !slices.Contains(giftVariants, gift) {
-				giftVariants = append(giftVariants, gift)
-			}
+			giftVariants = append(giftVariants, gift)
+		}
 		for i := 0; i < 3; i++ {
 			gift = gift.rotate()
 			if !slices.Contains(giftVariants, gift) {
@@ -97,7 +97,7 @@ func partOne(input string) (res int) {
 		for giftIdx, count := range region.NeededShapes {
 			totalGiftArea += count * gifts[giftIdx].Area
 		}
-		if totalGiftArea > region.SizeX * region.SizeY {
+		if totalGiftArea > region.SizeX*region.SizeY {
 			continue // impossible
 		}
 
@@ -156,7 +156,7 @@ func solverPartOne(variants [][]Gift, giftsToTry []int, currentState [][]bool, i
 
 // teste si l'ajout d'un cadeau est possible
 func canPlace(gift Gift, currentState [][]bool, x, y int) bool {
-	if len(currentState) - x < 3 || len(currentState[0]) - y < 3 {
+	if len(currentState)-x < 3 || len(currentState[0])-y < 3 {
 		return false
 	}
 	for i := 0; i < 3; i++ {

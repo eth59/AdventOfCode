@@ -11,7 +11,7 @@ type Point struct {
 
 type State struct {
 	point Point
-	dist int
+	dist  int
 }
 
 // 0 : droite, 1 : bas, 2 : gauche, 3 : haut
@@ -24,7 +24,7 @@ func partOne(input string, nbBytesCorrupted, width, height int) int {
 
 func findPath(corruptedPoints [][]bool, width, height int) int {
 	startingPoint := Point{0, 0}
-	endingPoint := Point{width-1, height-1}
+	endingPoint := Point{width - 1, height - 1}
 
 	visited := make(map[Point]bool, width*height) // pour pas tourner en rond
 	visited[startingPoint] = true
@@ -41,12 +41,12 @@ func findPath(corruptedPoints [][]bool, width, height int) int {
 		}
 
 		for _, dir := range dirs {
-			nx, ny := curr.point.x + dir.x, curr.point.y + dir.y
+			nx, ny := curr.point.x+dir.x, curr.point.y+dir.y
 			next := Point{nx, ny}
 
 			if nx >= 0 && nx < width && ny >= 0 && ny < height && !visited[next] && !corruptedPoints[ny][nx] {
 				visited[next] = true
-				queue = append(queue, State{next, curr.dist+1})
+				queue = append(queue, State{next, curr.dist + 1})
 			}
 		}
 	}

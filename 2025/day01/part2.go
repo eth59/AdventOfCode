@@ -5,7 +5,6 @@ import (
 	"strings"
 )
 
-
 func partTwo(input string) (res int) {
 	current_position := 50
 	already_counted := false

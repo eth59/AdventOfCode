@@ -8,15 +8,15 @@ import (
 )
 
 type Machine struct {
-	Lights []int
-	Buttons [][]int
+	Lights   []int
+	Buttons  [][]int
 	Joltages []int
 }
 
 func partOne(input string) (res int) {
 	machinesInput := parseInput(input)
 	for _, m := range machinesInput {
-		res += solveMachine(m) 
+		res += solveMachine(m)
 	}
 	return
 }
@@ -95,13 +95,13 @@ func solveMachine(m Machine) (res int) {
 	res = math.MaxInt32
 
 	// on va tester toutes les combinaisons de variables libres
-	for i := 0; i < 1 << len(freeVars); i++ {
+	for i := 0; i < 1<<len(freeVars); i++ {
 		solution := make([]int, nbButtons)
 		currentNbPressed := 0
 
 		// variables libres prennent la valeur des bits de i
 		for j, v := range freeVars {
-			if (i >> j)&1 == 1 {
+			if (i>>j)&1 == 1 {
 				solution[v] = 1
 				currentNbPressed++
 			} else {
@@ -134,7 +134,7 @@ func solveMachine(m Machine) (res int) {
 			res = currentNbPressed
 		}
 	}
-	
+
 	return
 }
 
@@ -154,7 +154,7 @@ func parseInput(input string) (res []Machine) {
 			} else {
 				lights = append(lights, 0)
 			}
-		} 
+		}
 
 		// parse buttons
 		matches := reButtons.FindAllSubmatch([]byte(line), -1)

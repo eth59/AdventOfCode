@@ -13,7 +13,7 @@ func partTwo(input string) (res int) {
 		bounds := strings.Split(r, "-")
 		nbMin, _ := strconv.Atoi(bounds[0])
 		nbMax, _ := strconv.Atoi(bounds[1])
-	
+
 		for i := nbMin; i <= nbMax; i++ {
 			currentStrNb := strconv.Itoa(i)
 			for j := 2; j <= len(currentStrNb); j++ {
@@ -26,12 +26,12 @@ func partTwo(input string) (res int) {
 		}
 	}
 
-	return 
+	return
 }
 
 func splitStringN(s string, n int) []string {
 	lenS := len(s)
-	if n <= 0 || n > lenS || lenS % n != 0 {
+	if n <= 0 || n > lenS || lenS%n != 0 {
 		return []string{}
 	}
 	lenPart := lenS / n

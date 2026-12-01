@@ -11,6 +11,6 @@ func partTwo(input string) (res int) {
 	for _, r := range ranges {
 		res += r[1] - r[0] + 1
 	}
-	
+
 	return
 }

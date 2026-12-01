@@ -7,11 +7,11 @@ type Point struct {
 }
 
 func add(p1, p2 Point) Point {
-	return Point{p1.R+p2.R, p1.C+p2.C} // p1 + p2
+	return Point{p1.R + p2.R, p1.C + p2.C} // p1 + p2
 }
 
 func sub(p1, p2 Point) Point {
-	return Point{p1.R-p2.R, p1.C-p2.C} // p1 - p2
+	return Point{p1.R - p2.R, p1.C - p2.C} // p1 - p2
 }
 
 func partOne(input string) int {
@@ -33,7 +33,7 @@ func partOne(input string) int {
 	for _, antennasPoints := range antennas {
 		length := len(antennasPoints)
 		for i := 0; i < length; i++ {
-			for j := i+1; j < length; j++ {
+			for j := i + 1; j < length; j++ {
 				// on récupére les deux antennes
 				a1 := antennasPoints[i]
 				a2 := antennasPoints[j]
@@ -42,7 +42,7 @@ func partOne(input string) int {
 				dist := sub(a2, a1)
 				anti1 := sub(a1, dist)
 				anti2 := add(a2, dist)
-				
+
 				// vérif & ajout
 				if isInBounds(anti1, height, width) {
 					validAntinodes[anti1] = true

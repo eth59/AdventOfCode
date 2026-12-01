@@ -22,7 +22,7 @@ func partTwo(input string) int {
 
 	// on parcourt les couples de red tiles
 	for i := 0; i < nbRedTiles; i++ {
-		for j := i+1; j < nbRedTiles; j++ {
+		for j := i + 1; j < nbRedTiles; j++ {
 			tile1 := redTiles[i]
 			tile2 := redTiles[j]
 
@@ -40,7 +40,7 @@ func partTwo(input string) int {
 			}
 
 			// calcul de l'aire
-			area := (maxX - minX + 1)*(maxY - minY + 1)
+			area := (maxX - minX + 1) * (maxY - minY + 1)
 
 			// vérification du rectangle
 			if isValidRectangle(minX, maxX, minY, maxY, redTiles) {
@@ -54,7 +54,7 @@ func partTwo(input string) int {
 	return int(maxArea)
 }
 
-func isValidRectangle(minX, maxX, minY, maxY float64, redTiles []coords) bool{
+func isValidRectangle(minX, maxX, minY, maxY float64, redTiles []coords) bool {
 	// on vérifie que le centre soit dans le polygone
 	midX := (maxX + minX) / 2
 	midY := (maxY + minY) / 2
@@ -81,21 +81,21 @@ func isPointInPolygon(x, y float64, poly []coords) (inside bool) {
 	n := len(poly)
 
 	for i := 0; i < n; i++ {
-		j := (i+1)%n
+		j := (i + 1) % n
 		xi, yi := poly[i].x, poly[i].y
 		xj, yj := poly[j].x, poly[j].y
 
 		intersect := ((yi > y) != (yj > y)) && // check mur vertical
-					 (x < (xj-xi)*(y-yi)/(yj-yi)+xi) // check mur horizontal :
-					 // ratio : (y-yi)/(yj-yi)
-					 // par proportionnalité, on a le décalage en horizontal : (xj-xi)*ratio
-					 // on y ajoute xi pour avoir la coordonnée absolue
-		
+			(x < (xj-xi)*(y-yi)/(yj-yi)+xi) // check mur horizontal :
+			// ratio : (y-yi)/(yj-yi)
+			// par proportionnalité, on a le décalage en horizontal : (xj-xi)*ratio
+			// on y ajoute xi pour avoir la coordonnée absolue
+
 		if intersect {
 			inside = !inside
 		}
 	}
-	
+
 	return
 }
 
@@ -110,10 +110,10 @@ func segmentIntersectsRectangleInterior(pA, pB coords, minX, maxX, minY, maxY fl
 			} else {
 				segMinY, segMaxY = pB.y, pA.y
 			}
-			
+
 			overlapMin := max(segMinY, minY)
 			overlapMax := min(segMaxY, maxY)
-			
+
 			if overlapMin < overlapMax {
 				return true
 			}
@@ -129,7 +129,7 @@ func segmentIntersectsRectangleInterior(pA, pB coords, minX, maxX, minY, maxY fl
 
 			overlapMin := max(segMinX, minX)
 			overlapMax := min(segMaxX, maxX)
-			
+
 			if overlapMin < overlapMax {
 				return true
 			}

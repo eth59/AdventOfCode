@@ -39,7 +39,7 @@ func partTwo(input string) (res int) {
 	for r, line := range room {
 		for c, val := range line {
 			if val == 1 {
-				res += r*100+c
+				res += r*100 + c
 			}
 		}
 	}
@@ -66,7 +66,7 @@ func parsePartTwo(roomStr []string, height, width int) (robotX int, robotY int, 
 		}
 		room = append(room, row)
 	}
-	return 
+	return
 }
 
 func canRobotMove(room [][]int, x, y, dir int) bool {
@@ -131,7 +131,7 @@ func moveRobotTwo(room [][]int, x, y, dir, val int) (int, int) {
 		room[y][x] = val
 	case 1:
 		if dir == 0 || dir == 2 {
-			moveRobotTwo(room, x, y, dir, 1) 
+			moveRobotTwo(room, x, y, dir, 1)
 			moveRobotTwo(room, x+1, y, dir, 3)
 			room[y][x] = val
 			room[y][x+1] = 0
@@ -141,7 +141,7 @@ func moveRobotTwo(room [][]int, x, y, dir, val int) (int, int) {
 		}
 	case 3:
 		if dir == 0 || dir == 2 {
-			moveRobotTwo(room, x, y, dir, 3) 
+			moveRobotTwo(room, x, y, dir, 3)
 			moveRobotTwo(room, x-1, y, dir, 1)
 			room[y][x] = val
 			room[y][x-1] = 0

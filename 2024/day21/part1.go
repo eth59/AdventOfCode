@@ -13,18 +13,19 @@ type Point struct {
 type MemoKey struct {
 	curr, next, depth int
 }
+
 var memo map[MemoKey]int
 
 var mapNumericKeypad = map[int]Point{
-	7 : {0,0}, 8 : {0,1}, 9 : {0,2},
-	4 : {1,0}, 5 : {1,1}, 6 : {1,2},
-	1 : {2,0}, 2 : {2,1}, 3 : {2,2},
-	-1: {3,0}, 0 : {3,1},10 : {3,2},
+	7: {0, 0}, 8: {0, 1}, 9: {0, 2},
+	4: {1, 0}, 5: {1, 1}, 6: {1, 2},
+	1: {2, 0}, 2: {2, 1}, 3: {2, 2},
+	-1: {3, 0}, 0: {3, 1}, 10: {3, 2},
 }
 
 var mapDirectionalKeypad = map[int]Point{
-	-1: {0,0}, 3 : {0,1}, 4 : {0,2},
-	2 : {1,0}, 1 : {1,1}, 0 : {1,2},
+	-1: {0, 0}, 3: {0, 1}, 4: {0, 2},
+	2: {1, 0}, 1: {1, 1}, 0: {1, 2},
 }
 
 func partOne(input string) int {
@@ -61,7 +62,7 @@ func findMinCost(curr, next, depth int, isNumeric bool) int {
 	}
 
 	memoKey := MemoKey{curr, next, depth}
-	if cost, alreadyComputed := memo[memoKey] ; alreadyComputed {
+	if cost, alreadyComputed := memo[memoKey]; alreadyComputed {
 		return cost
 	}
 
@@ -84,10 +85,18 @@ func findMinCost(curr, next, depth int, isNumeric bool) int {
 	// horizontal puis vertical
 	if !(gap.r == currPoint.r && gap.c == nextPoint.c) {
 		path := ""
-		if dc < 0 { path += strings.Repeat("<", -dc) }
-		if dc > 0 { path += strings.Repeat(">", dc) }
-		if dr < 0 { path += strings.Repeat("^", -dr) }
-		if dr > 0 { path += strings.Repeat("v", dr) }
+		if dc < 0 {
+			path += strings.Repeat("<", -dc)
+		}
+		if dc > 0 {
+			path += strings.Repeat(">", dc)
+		}
+		if dr < 0 {
+			path += strings.Repeat("^", -dr)
+		}
+		if dr > 0 {
+			path += strings.Repeat("v", dr)
+		}
 		path += "A"
 
 		cost := 0
@@ -118,10 +127,18 @@ func findMinCost(curr, next, depth int, isNumeric bool) int {
 	// vertical puis horizontal
 	if !(gap.c == currPoint.c && gap.r == nextPoint.r) {
 		path := ""
-		if dr < 0 { path += strings.Repeat("^", -dr) }
-		if dr > 0 { path += strings.Repeat("v", dr) }
-		if dc < 0 { path += strings.Repeat("<", -dc) }
-		if dc > 0 { path += strings.Repeat(">", dc) }
+		if dr < 0 {
+			path += strings.Repeat("^", -dr)
+		}
+		if dr > 0 {
+			path += strings.Repeat("v", dr)
+		}
+		if dc < 0 {
+			path += strings.Repeat("<", -dc)
+		}
+		if dc > 0 {
+			path += strings.Repeat(">", dc)
+		}
 		path += "A"
 
 		cost := 0
@@ -148,7 +165,7 @@ func findMinCost(curr, next, depth int, isNumeric bool) int {
 			minCost = cost
 		}
 	}
-	
+
 	memo[memoKey] = minCost
 	return minCost
 }

@@ -1,8 +1,8 @@
 package main
 
 import (
-	"strings"
 	"strconv"
+	"strings"
 )
 
 func partTwo(input string) (res int) {
@@ -29,8 +29,8 @@ func solvePartTwo(goal int, nbs []string, currentNb int, idx, length int) bool {
 		return false // les opérations permettent seulement d'augmenter ou index dépassé
 	}
 	nbAtIdx, _ := strconv.Atoi(nbs[idx])
-	concatNb, _ := strconv.Atoi(strconv.Itoa(currentNb) + nbs[idx]) 
+	concatNb, _ := strconv.Atoi(strconv.Itoa(currentNb) + nbs[idx])
 	return (solvePartTwo(goal, nbs, currentNb+nbAtIdx, idx+1, length) ||
-			solvePartTwo(goal, nbs, currentNb*nbAtIdx, idx+1, length) ||
-			solvePartTwo(goal, nbs, concatNb, idx+1, length))
+		solvePartTwo(goal, nbs, currentNb*nbAtIdx, idx+1, length) ||
+		solvePartTwo(goal, nbs, concatNb, idx+1, length))
 }

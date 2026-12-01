@@ -10,7 +10,7 @@ func partTwo(input string) int {
 
 	seedRanges := make([]SeedRange, 0, nbSeeds/2)
 	for i := 0; i < nbSeeds; i += 2 {
-		seedRanges = append(seedRanges, SeedRange{seeds[i], seeds[i]+seeds[i+1]})
+		seedRanges = append(seedRanges, SeedRange{seeds[i], seeds[i] + seeds[i+1]})
 	}
 
 	for _, m := range maps {
@@ -24,14 +24,14 @@ func partTwo(input string) int {
 
 			for _, r := range m {
 				interStart := max(curr.start, r.sourceStart)
-				interEnd := min (curr.end, r.sourceStart + r.rangeLength)
+				interEnd := min(curr.end, r.sourceStart+r.rangeLength)
 
 				if interStart < interEnd {
 					validInter = true
 
 					// partie qui match
 					offset := r.destStart - r.sourceStart
-					nextRanges = append(nextRanges, SeedRange{interStart+offset, interEnd+offset})
+					nextRanges = append(nextRanges, SeedRange{interStart + offset, interEnd + offset})
 
 					// partie avant l'inter
 					if curr.start < interStart {
@@ -60,6 +60,6 @@ func partTwo(input string) int {
 			minVal = r.start
 		}
 	}
-	
+
 	return minVal
 }
