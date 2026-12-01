@@ -3,8 +3,7 @@ package main
 import "testing"
 
 func BenchmarkPartOne(b *testing.B) {
-	b.ResetTimer()
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		partOne(input)
 	}
 }
