@@ -4,17 +4,17 @@
 
 `task` is pinned as a [Go tool](https://go.dev/doc/modules/managing-dependencies#tool), so every command runs through `go tool task` from the repository root.
 
-| Command | Description |
-| ------- | ----------- |
-| `go tool task setup -- 3` | Scaffold day 3 (input download, templates) for the current year |
-| `go tool task setup -- 3 2024` | Scaffold day 3 of 2024 |
-| `go tool task run -- test` | Run today's day on the test input (`-- 1`, `-- 2` or nothing for both parts) |
-| `go tool task run DAY=3 -- test` | Run day 3 on the test input |
-| `go tool task fmt` | Run `gofmt -s` on today's day |
-| `go tool task fmt DAY=3` | Run `gofmt -s` on day 3 |
-| `go tool task fmt:all` | Run `gofmt -s` on the whole repository |
-| `go tool task bench` | Benchmark today's day (both parts, `-benchmem`) |
-| `go tool task bench DAY=3` | Benchmark day 3 |
+| Command                          | Description                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| `go tool task setup -- 3`        | Scaffold day 3 (input download, templates) for the current year              |
+| `go tool task setup -- 3 2024`   | Scaffold day 3 of 2024                                                       |
+| `go tool task run -- test`       | Run today's day on the test input (`-- 1`, `-- 2` or nothing for both parts) |
+| `go tool task run DAY=3 -- test` | Run day 3 on the test input                                                  |
+| `go tool task fmt`               | Run `gofmt -s` on today's day                                                |
+| `go tool task fmt DAY=3`         | Run `gofmt -s` on day 3                                                      |
+| `go tool task fmt:all`           | Run `gofmt -s` on the whole repository                                       |
+| `go tool task bench`             | Benchmark today's day (both parts, `-benchmem`)                              |
+| `go tool task bench DAY=3`       | Benchmark day 3                                                              |
 
 `DAY` and `YEAR` default to today (day and year of the current date) and can be overridden: `go tool task bench DAY=3 YEAR=2024`.
 
@@ -29,7 +29,7 @@ Benchmark results made on an Apple M4 processor (input parsing included).
 | Day                  |  Part One  |  Part Two  |
 | -------------------- | :--------: | :--------: |
 | [Day 1](2026/day01)  | `31.99 μs` | `31.55 μs` |
-| [Day 2](2026/day02)  |            |            |
+| [Day 2](2026/day02)  | `5.58 μs`  | `3.50 μs`  |
 | [Day 3](2026/day03)  |            |            |
 | [Day 4](2026/day04)  |            |            |
 | [Day 5](2026/day05)  |            |            |
