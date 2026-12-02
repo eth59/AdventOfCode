@@ -106,6 +106,7 @@ Benchmark results made on an Apple M4 processor (input parsing included).
 
 | Command                          | Description                                                                  |
 | -------------------------------- | ---------------------------------------------------------------------------- |
+| `go tool task`                   | List available tasks                                                         |
 | `go tool task setup -- 3`        | Scaffold day 3 (input download, templates) for the current year              |
 | `go tool task setup -- 3 2024`   | Scaffold day 3 of 2024                                                       |
 | `go tool task run -- test`       | Run today's day on the test input (`-- 1`, `-- 2` or nothing for both parts) |

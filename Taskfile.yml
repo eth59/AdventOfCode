@@ -1,6 +1,11 @@
 version: '3'
 
 tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - go tool task --list
+
   setup:
     desc: 'Scaffold a new day (usage: go tool task setup -- <day> [year])'
     cmds:
