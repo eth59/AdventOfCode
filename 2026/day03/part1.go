@@ -4,42 +4,31 @@ import (
 	"strings"
 )
 
-type Point struct {
-	X int
-	Y int
-}
-
 func partOne(input string) (res int) {
-	trees := make(map[Point]bool)
-	for y, line := range strings.Split(input, "\n") {
-		for x, point := range line {
-			if point == '#' {
-				trees[Point{x, y}] = true
-			}
-		}
+	lines := strings.Split(input, "\n")
+	if lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
 	}
-
-	for point1 := range trees {
-		for point2 := range trees {
-			if point1.X == point2.X || point1.Y == point2.Y || abs(point1.X-point2.X) != abs(point1.Y-point2.Y) {
+	for y1, line := range lines {
+		for x1, point := range line {
+			if point != '#' {
 				continue
 			}
-			_, ok1 := trees[Point{point1.X, point2.Y}]
-			_, ok2 := trees[Point{point2.X, point1.Y}]
-			if ok1 && ok2 {
-				res++
+
+			for i := range line[x1+1:] {
+				x2 := x1 + i + 1
+				if rune(lines[y1][x2]) != '#' {
+					continue
+				}
+				y2 := y1 + x2 - x1
+				if y2 >= len(lines) || x2 >= len(line) {
+					break
+				}
+				if rune(lines[y2][x1]) == '#' && rune(lines[y2][x2]) == '#' {
+					res++
+				}
 			}
 		}
 	}
-
-	res /= 4
-
 	return
-}
-
-func abs(x int) int {
-	if x < 0 {
-		return -x
-	}
-	return x
 }

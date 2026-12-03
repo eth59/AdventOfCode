@@ -4,6 +4,11 @@ import (
 	"strings"
 )
 
+type Point struct {
+	X int
+	Y int
+}
+
 func partTwo(input string) (res int) {
 	trees := make(map[Point]bool)
 	for y, line := range strings.Split(input, "\n") {
