@@ -12,7 +12,7 @@ Benchmark results made on an Apple M4 processor (input parsing included).
 | -------------------- | :--------: | :--------: |
 | [Day 1](2026/day01)  | `31.99 μs` | `31.55 μs` |
 | [Day 2](2026/day02)  | `5.58 μs`  | `3.50 μs`  |
-| [Day 3](2026/day03)  | `97.81 μs`  | `38.33 ms` |
+| [Day 3](2026/day03)  | `97.81 μs`  | `4.57 ms` |
 | [Day 4](2026/day04)  |            |            |
 | [Day 5](2026/day05)  |            |            |
 | [Day 6](2026/day06)  |            |            |

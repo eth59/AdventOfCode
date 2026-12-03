@@ -17,14 +17,14 @@ func partOne(input string) (res int) {
 
 			for i := range line[x1+1:] {
 				x2 := x1 + i + 1
-				if rune(lines[y1][x2]) != '#' {
+				if lines[y1][x2] != '#' {
 					continue
 				}
 				y2 := y1 + x2 - x1
 				if y2 >= len(lines) || x2 >= len(line) {
 					break
 				}
-				if rune(lines[y2][x1]) == '#' && rune(lines[y2][x2]) == '#' {
+				if lines[y2][x1] == '#' && lines[y2][x2] == '#' {
 					res++
 				}
 			}

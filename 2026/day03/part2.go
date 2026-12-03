@@ -10,25 +10,36 @@ type Point struct {
 }
 
 func partTwo(input string) (res int) {
-	trees := make(map[Point]bool)
-	for y, line := range strings.Split(input, "\n") {
+	lines := strings.Split(input, "\n")
+	if lines[len(lines)-1] == "" {
+		lines = lines[:len(lines)-1]
+	}
+	trees := make([]Point, 0, 1400)
+	for y, line := range lines {
 		for x, point := range line {
 			if point == '#' {
-				trees[Point{x, y}] = true
+				trees = append(trees, Point{x, y})
 			}
 		}
 	}
 
-	for point1 := range trees {
-		for point2 := range trees {
-			if point1 == point2 {
+	for _, point1 := range trees {
+		for _, point2 := range trees {
+			if point1.X == point2.X && point1.Y == point2.Y {
 				continue
 			}
 			deltaX := point2.X - point1.X
 			deltaY := point2.Y - point1.Y
-			_, ok1 := trees[Point{point2.X - deltaY, point2.Y + deltaX}]
-			_, ok2 := trees[Point{point1.X - deltaY, point1.Y + deltaX}]
-			if ok1 && ok2 {
+
+			if point2.Y+deltaX >= len(lines) || point2.Y+deltaX < 0 ||
+				point1.Y+deltaX >= len(lines) || point1.Y+deltaX < 0 ||
+				point2.X-deltaY >= len(lines[0]) || point2.X-deltaY < 0 ||
+				point1.X-deltaY >= len(lines[0]) || point1.X-deltaY < 0 {
+				continue
+			}
+
+			if lines[point2.Y+deltaX][point2.X-deltaY] == '#' &&
+				lines[point1.Y+deltaX][point1.X-deltaY] == '#' {
 				res++
 			}
 		}
